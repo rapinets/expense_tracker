@@ -16,7 +16,7 @@ def by_category(conn: Connection, min_count: int = 0) -> list[dict]:
         conn,
         """
         SELECT 
-        c.id, c.name, COUNT(e.id) AS expenses_count, 
+        c.id, c.name, COUNT(e.id) AS expense_count, 
         COALESCE(SUM(e.amount), 0) AS total_amount, 
         AVG(e.amount) AS avg_amount FROM categories 
         AS c LEFT JOIN expenses AS e ON e.category_id = c.id 
@@ -30,7 +30,7 @@ def by_month(conn: Connection) -> list[dict]:
         conn,
         """
         SELECT DATE_FORMAT(spent_on, '%Y-%m') AS month, 
-        COUNT(id) AS expenses_count, 
+        COUNT(id) AS expense_count, 
         SUM(amount) AS total_amount FROM expenses 
         GROUP BY month ORDER BY month
         """
